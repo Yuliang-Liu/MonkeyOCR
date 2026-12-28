@@ -4,8 +4,8 @@ import os
 
 if __name__ == '__main__':
     parser = ArgumentParser()
-    parser.add_argument('--type', '-t', type=str, default="huggingface") # huggingface or modelscope
-    parser.add_argument('--name', '-n', type=str, default="MonkeyOCR-pro-3B") # MonkeyOCR or MonkeyOCR-pro-1.2B
+    parser.add_argument('--type', '-t', type=str, default="huggingface", choices=["huggingface", "modelscope"]) # huggingface or modelscope
+    parser.add_argument('--name', '-n', type=str, default="MonkeyOCR-pro-3B", choices=["MonkeyOCR", "MonkeyOCR-pro-1.2B", "MonkeyOCR-pro-3B"]) # MonkeyOCR or MonkeyOCR-pro-1.2B
     args = parser.parse_args()
     script_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     model_dir = os.path.join(script_dir, "model_weight")
